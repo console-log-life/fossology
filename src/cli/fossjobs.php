@@ -161,6 +161,8 @@ for ($ac=0; !empty($agent_list[$ac]->URI); $ac++) {
     unset($agent_list[$ac]);
   }
 }
+// unset leaves the gap in the array, so number them again from 0
+$agent_list = array_values($agent_list);
 
 /* If the user specified a list, then disable every agent not in the list */
 $Skip = array("agent_unpack", "agent_adj2nest", "wget_agent");
@@ -206,7 +208,7 @@ if (array_key_exists("U", $options)) {
     $SQL = "SELECT upload_pk,upload_desc,upload_filename FROM upload ORDER BY upload_pk;";
     $result = pg_query($PG_CONN, $SQL);
     DBCheckResult($result, $SQL, __FILE__, __LINE__);
-    while ($row = pg_fetch_assoc($result) && !empty($row['upload_pk'])) {
+    while (($row = pg_fetch_assoc($result)) && !empty($row['upload_pk'])) {
         $upload_pk_array[] = $row['upload_pk'];
     }
     pg_free_result($result);
